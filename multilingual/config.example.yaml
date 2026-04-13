@@ -1,0 +1,196 @@
+# SWE-bench Multilingual Configuration Example
+# Copy this file to config.yaml and modify as needed
+
+# Docker configuration
+docker:
+  # Memory limit for containers
+  memory_limit: "4g"
+  
+  # CPU limit (number of cores)
+  cpu_limit: 2
+  
+  # Network mode
+  network_mode: "bridge"
+  
+  # Docker socket path
+  socket_path: "/var/run/docker.sock"
+  
+  # Base images
+  base_images:
+    java:
+      - "openjdk:11-jdk"
+      - "openjdk:17-jdk"
+      - "openjdk:21-jdk"
+    typescript:
+      - "node:18-alpine"
+      - "node:20-alpine"
+      - "node:22-alpine"
+
+# Evaluation configuration
+evaluation:
+  # Timeout for test execution (seconds)
+  timeout_seconds: 300
+  
+  # Maximum retries for flaky tests
+  max_retries: 3
+  
+  # Number of parallel workers
+  parallel_workers: 4
+  
+  # Languages to evaluate
+  languages:
+    - "java"
+    - "typescript"
+  
+  # Evaluation modes
+  modes:
+    - "f2p"  # Fail-to-Pass
+    - "p2p"  # Pass-to-Pass
+  
+  # Model integration
+  model:
+    # API endpoint for AI model
+    api_endpoint: "http://localhost:8000"
+    
+    # API key (set via environment variable)
+    api_key: "${MODEL_API_KEY}"
+    
+    # Model name
+    name: "gpt-4"
+    
+    # Temperature for generation
+    temperature: 0.2
+
+# Dataset configuration
+dataset:
+  # Hugging Face dataset ID
+  hf_dataset_id: "princeton-nlp/Multi-SWE-bench"
+  
+  # Cache directory for datasets
+  cache_dir: "./cache/datasets"
+  
+  # Streaming mode (load on-demand)
+  streaming: true
+  
+  # Split to use
+  split: "test"
+  
+  # Filter by language
+  language_filter:
+    - "java"
+    - "typescript"
+
+# Cache configuration
+cache:
+  # Base cache directory
+  base_dir: "./cache"
+  
+  # Dataset cache
+  dataset_path: "./cache/datasets"
+  
+  # Docker images cache
+  docker_images_path: "./cache/images"
+  
+  # Repository cache
+  repo_cache_path: "./cache/repos"
+  
+  # Results cache
+  results_path: "./cache/results"
+
+# Logging configuration
+logging:
+  # Log level
+  level: "INFO"
+  
+  # Log file path
+  file_path: "./logs/swe-bench-multilingual.log"
+  
+  # Log format
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  # Max log file size (MB)
+  max_size_mb: 100
+  
+  # Number of backup files
+  backup_count: 5
+
+# Output configuration
+output:
+  # Results directory
+  results_dir: "./results"
+  
+  # Report formats
+  formats:
+    - "json"
+    - "csv"
+    - "markdown"
+  
+  # Leaderboard format
+  leaderboard:
+    include_columns:
+      - "model"
+      - "language"
+      - "resolution_rate"
+      - "test_pass_rate"
+      - "total_instances"
+      - "successful_instances"
+    sort_by: "resolution_rate"
+    sort_order: "desc"
+
+# GitHub configuration (for repository cloning)
+github:
+  # GitHub token (set via environment variable)
+  token: "${GITHUB_TOKEN}"
+  
+  # Rate limit handling
+  rate_limit:
+    max_retries: 5
+    retry_delay_seconds: 60
+  
+  # Clone options
+  clone:
+    depth: 1
+    recursive: true
+
+# Security configuration
+security:
+  # Container security options
+  container:
+    # Run containers as non-root user
+    user: "1000:1000"
+    
+    # Read-only root filesystem
+    read_only: true
+    
+    # Security options
+    security_opt:
+      - "no-new-privileges:true"
+    
+    # Capabilities to drop
+    cap_drop:
+      - "ALL"
+    
+    # Capabilities to add
+    cap_add:
+      - "NET_BIND_SERVICE"
+
+# Monitoring configuration
+monitoring:
+  # Enable monitoring
+  enabled: true
+  
+  # Metrics collection
+  metrics:
+    # Collect container metrics
+    container: true
+    
+    # Collect system metrics
+    system: true
+    
+    # Collect performance metrics
+    performance: true
+  
+  # Prometheus endpoint
+  prometheus:
+    enabled: false
+    port: 9090

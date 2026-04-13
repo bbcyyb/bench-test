@@ -1,0 +1,23 @@
+FROM node:18-alpine
+
+# Install system dependencies
+RUN apk add --no-cache \
+    git \
+    curl \
+    wget \
+    bash
+
+# Install npm, yarn, pnpm
+RUN npm install -g npm@latest yarn pnpm
+
+# Set working directory
+WORKDIR /workspace
+
+# Create non-root user
+RUN adduser -D -u 1000 runner && \
+    chown -R runner:runner /workspace
+
+USER runner
+
+# Default command
+CMD ["bash"]
